@@ -20,7 +20,7 @@ function criarServidor() {
   server.tool(
     "data_atualizacao",
 
-    "Data da última atualização dos dados desse MCP.",
+    "Informa a data de atualização dos dados disponibilizados pelo MCP.",
 
     {},
 
