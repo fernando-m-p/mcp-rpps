@@ -1,21 +1,15 @@
 {
   "name": "mcp-rpps",
   "version": "1.0.0",
-  "description": "",
-  "homepage": "https://github.com/fernando-m-p/mcp-rpps#readme",
-  "bugs": {
-    "url": "https://github.com/fernando-m-p/mcp-rpps/issues"
+  "description": "Servidor MCP para consulta ao histórico dos regimes previdenciários",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/fernando-m-p/mcp-rpps.git"
-  },
-  "license": "ISC",
-  "author": "",
-  "type": "commonjs",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vercel dev",
+    "test": "node --check api/mcp.js && node --check lib/regimes.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",
