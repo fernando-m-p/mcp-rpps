@@ -17,7 +17,26 @@ function criarServidor() {
     version: "1.0.0"
   });
 
+  server.tool(
+    "data_atualizacao",
+
+    "Data da última atualização dos dados desse MCP.",
+
+    {},
+
+    async () => {
+
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify("2026-11-06", null, 2)
+        }]
+      };
+    }
+  );
+
   // Ferramenta 1: histórico previdenciário
+
 
   server.tool(
     "consultar_historico_regimes",
