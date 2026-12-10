@@ -226,15 +226,7 @@ function criarServidor() {
       );
     }
   );
-
-  return server;
-}
-
-// =====================================================
-// TOOL - ESTATÍSTICAS PREVIDENCIÁRIAS
-// =====================================================
-
-server.tool(
+  server.tool(
   "consultar_estatisticas_regimes",
 
   `Consulta estatísticas dos regimes previdenciários
@@ -283,6 +275,15 @@ server.tool(
     );
   }
 );
+
+  return server;
+}
+
+// =====================================================
+// TOOL - ESTATÍSTICAS PREVIDENCIÁRIAS
+// =====================================================
+
+
 
 // =====================================================
 // HANDLER VERCEL
