@@ -226,6 +226,11 @@ function criarServidor() {
       );
     }
   );
+
+// =====================================================
+// TOOL - ESTATÍSTICAS PREVIDENCIÁRIAS
+// =====================================================
+
   server.tool(
   "consultar_estatisticas_regimes",
 
@@ -266,7 +271,7 @@ function criarServidor() {
     const dados = await consultarEstatisticas({
       uf,
       dataReferencia,
-      anos
+      anos, DATA_ATUALIZACAO
     });
 
     return respostaMCP(
@@ -278,10 +283,6 @@ function criarServidor() {
 
   return server;
 }
-
-// =====================================================
-// TOOL - ESTATÍSTICAS PREVIDENCIÁRIAS
-// =====================================================
 
 
 
