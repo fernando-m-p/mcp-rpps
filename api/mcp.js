@@ -266,7 +266,7 @@ function criarServidor() {
 
     const dados = await consultarEstatisticas({
       uf,
-      dataReferencia: dataReferencia || DATA_ATUALIZACAO,
+      dataReferencia: dataReferencia==""? DATA_ATUALIZACAO : dataReferencia,
       DATA_ATUALIZACAO
     });
 
