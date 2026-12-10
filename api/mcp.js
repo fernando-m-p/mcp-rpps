@@ -242,9 +242,11 @@ function criarServidor() {
   - Quantidade de entes com RPPS.
   - Quantidade de entes com RGPS.
   - Quantidade de entes com RPPS em extinção.
-  - Quantidade de migrações de RPPS para RGPS.
-  - Quantidade de migrações de RGPS para RPPS.
-  - Relação dos entes que migraram.
+  - Quantidade de entes sem regime previdenciário.
+
+  Permite também identificar entes com conflito de
+  classificação e entes sem classificação.
+  
 
   Permite filtrar por UF e definir a data de
   referência e o período de análise.
@@ -257,21 +259,15 @@ function criarServidor() {
 
     dataReferencia: z.string()
       .regex(/^\d{4}-\d{2}-\d{2}$/)
-      .optional(),
-
-    anos: z.number()
-      .int()
-      .min(1)
-      .max(30)
-      .default(5)
+      .optional()
   },
 
-  async ({ uf, dataReferencia, anos }) => {
+  async ({ uf, dataReferencia}) => {
 
     const dados = await consultarEstatisticas({
       uf,
       dataReferencia,
-      anos, DATA_ATUALIZACAO
+      DATA_ATUALIZACAO
     });
 
     return respostaMCP(
