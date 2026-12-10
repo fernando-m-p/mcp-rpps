@@ -340,8 +340,7 @@ server.tool(
     return respostaMCP(
       {
         tipoConsulta: "CRP",
-        dataAtualizacao:
-          process.env.DATA_ATUALIZACAO_CRP || null,
+        dataAtualizacao:DATA_ATUALIZACAO,
         registros: dados
       },
       "Consulta ao Certificado de Regularidade Previdenciária."
@@ -405,7 +404,7 @@ server.tool(
       {
         ...dados,
         dataAtualizacao:
-          process.env.DATA_ATUALIZACAO_CRP || null
+          DATA_ATUALIZACAO
       },
       "Relação de Certificados de Regularidade Previdenciária."
     );
