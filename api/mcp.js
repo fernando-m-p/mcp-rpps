@@ -14,6 +14,11 @@ import {
   consultarRegimePorData
 } from "../lib/regimes.js";
 
+import {
+  consultarCRPEnte,
+  listarCRPs
+} from "../lib/crps.js";
+
 // =====================================================
 // CONFIGURAÇÕES
 // =====================================================
@@ -266,13 +271,143 @@ function criarServidor() {
 
     const dados = await consultarEstatisticas({
       uf,
-      dataReferencia: dataReferencia==""? DATA_ATUALIZACAO : dataReferencia,
+      dataReferencia,
       DATA_ATUALIZACAO
     });
 
     return respostaMCP(
       dados,
       "Estatísticas previdenciárias calculadas."
+    );
+  }
+);
+
+// =====================================================
+// TOOL - CONSULTA INDIVIDUAL DE CRP
+// =====================================================
+server.tool(
+  "consultar_crp_ente",
+
+  `Consulta as informações do Certificado de
+  Regularidade Previdenciária (CRP) de um ente.
+
+  Retorna:
+  - Número do CRP;
+  - Data de emissão;
+  - Data de validade;
+  - Indicação de CRP judicial;
+  - Tipo de regime previdenciário;
+  - Situação informada na base;
+  - Situação calculada na data de referência.
+
+  Utilize quando o usuário perguntar sobre
+  a situação do CRP de um ente federativo.`,
+
+  {
+    ente: z.string().optional(),
+    uf: z.string().optional(),
+    cnpj: z.string().optional(),
+
+    dataReferencia: z.string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .optional()
+  },
+
+  async ({
+    ente,
+    uf,
+    cnpj,
+    dataReferencia
+  }) => {
+
+    if (!cnpj && !ente) {
+      return {
+        isError: true,
+        content: [{
+          type: "text",
+          text: "Informe o CNPJ ou o nome do ente."
+        }]
+      };
+    }
+
+    const dados = await consultarCRPEnte({
+      ente,
+      uf,
+      cnpj,
+      dataReferencia
+    });
+
+    return respostaMCP(
+      {
+        tipoConsulta: "CRP",
+        dataAtualizacao:
+          process.env.DATA_ATUALIZACAO_CRP || null,
+        registros: dados
+      },
+      "Consulta ao Certificado de Regularidade Previdenciária."
+    );
+  }
+);
+// =====================================================
+// TOOL - LISTAGEM DE CRPS
+// =====================================================
+server.tool(
+  "listar_crps",
+
+  `Lista os Certificados de Regularidade
+  Previdenciária dos entes federativos.
+
+  Permite filtrar por:
+  - UF;
+  - Regime previdenciário;
+  - Situação do certificado;
+  - CRP judicial;
+  - Data de referência.
+
+  Retorna resultados paginados.
+
+  Utilize para listar entes com CRP válido,
+  vencido ou judicial.`,
+
+  {
+    uf: z.string().optional(),
+
+    regime: z.string().optional(),
+
+    situacao: z.enum([
+      "VÁLIDO",
+      "VENCIDO"
+    ]).optional(),
+
+    judicial: z.boolean().optional(),
+
+    dataReferencia: z.string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .optional(),
+
+    pagina: z.number()
+      .int()
+      .min(1)
+      .default(1),
+
+    limite: z.number()
+      .int()
+      .min(1)
+      .max(200)
+      .default(100)
+  },
+
+  async (parametros) => {
+
+    const dados = await listarCRPs(parametros);
+
+    return respostaMCP(
+      {
+        ...dados,
+        dataAtualizacao:
+          process.env.DATA_ATUALIZACAO_CRP || null
+      },
+      "Relação de Certificados de Regularidade Previdenciária."
     );
   }
 );
