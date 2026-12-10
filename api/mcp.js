@@ -4,6 +4,9 @@ import { McpServer } from
 import { StreamableHTTPServerTransport } from
   "@modelcontextprotocol/sdk/server/streamableHttp.js";
 
+  import {
+  consultarEstatisticas
+} from "../lib/estatisticas.js";
 import { z } from "zod";
 
 import {
@@ -226,6 +229,60 @@ function criarServidor() {
 
   return server;
 }
+
+// =====================================================
+// TOOL - ESTATÍSTICAS PREVIDENCIÁRIAS
+// =====================================================
+
+server.tool(
+  "consultar_estatisticas_regimes",
+
+  `Consulta estatísticas dos regimes previdenciários
+  dos entes federativos brasileiros.
+
+  Permite obter:
+
+  - Quantidade de entes com RPPS.
+  - Quantidade de entes com RGPS.
+  - Quantidade de entes com RPPS em extinção.
+  - Quantidade de migrações de RPPS para RGPS.
+  - Quantidade de migrações de RGPS para RPPS.
+  - Relação dos entes que migraram.
+
+  Permite filtrar por UF e definir a data de
+  referência e o período de análise.
+
+  Utilize esta ferramenta para perguntas
+  quantitativas e estatísticas previdenciárias.`,
+
+  {
+    uf: z.string().optional(),
+
+    dataReferencia: z.string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .optional(),
+
+    anos: z.number()
+      .int()
+      .min(1)
+      .max(30)
+      .default(5)
+  },
+
+  async ({ uf, dataReferencia, anos }) => {
+
+    const dados = await consultarEstatisticas({
+      uf,
+      dataReferencia,
+      anos
+    });
+
+    return respostaMCP(
+      dados,
+      "Estatísticas previdenciárias calculadas."
+    );
+  }
+);
 
 // =====================================================
 // HANDLER VERCEL
