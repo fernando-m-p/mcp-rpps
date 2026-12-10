@@ -93,7 +93,7 @@ function criarServidor() {
   // TOOL 1 - DATA DE ATUALIZAÇÃO
   // ===================================================
 
-  server.tool(
+  server.registerTool(
     "consultar_data_atualizacao",
 
     `Consulta a data de atualização da base de
@@ -121,7 +121,7 @@ function criarServidor() {
   // TOOL 2 - HISTÓRICO PREVIDENCIÁRIO
   // ===================================================
 
-  server.tool(
+  server.registerTool(
     "consultar_historico_regimes",
 
     `Consulta o histórico de regimes previdenciários
@@ -173,7 +173,7 @@ function criarServidor() {
   // TOOL 3 - REGIME EM DETERMINADA DATA
   // ===================================================
 
-  server.tool(
+  server.registerTool(
     "consultar_regime_por_data",
 
     `Identifica o regime previdenciário de um
@@ -231,7 +231,7 @@ function criarServidor() {
 // TOOL - ESTATÍSTICAS PREVIDENCIÁRIAS
 // =====================================================
 
-  server.tool(
+  server.registerTool(
   "consultar_estatisticas_regimes",
 
   `Consulta estatísticas dos regimes previdenciários
@@ -266,7 +266,7 @@ function criarServidor() {
 
     const dados = await consultarEstatisticas({
       uf,
-      dataReferencia,
+      dataReferencia: dataReferencia || DATA_ATUALIZACAO,
       DATA_ATUALIZACAO
     });
 
